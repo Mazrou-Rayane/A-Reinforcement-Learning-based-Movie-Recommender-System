@@ -83,13 +83,13 @@ The report describes compressing movie representations to 64 dimensions using Tr
 
 ### LinUCB scoring
 
-For a candidate movie with feature vector \(x_a\), the agent combines an estimated reward with an uncertainty bonus:
+For a candidate movie with feature vector $$\(x_a\)$$, the agent combines an estimated reward with an uncertainty bonus:
 
 $$
 \text{score}(a)=\theta^T x_a+\alpha\sqrt{x_a^T A^{-1}x_a}
 $$
 
-The report uses \(\alpha=1.0\). After observing reward \(r\), the online parameters are updated:
+The report uses $$\(\alpha=1.0\)$$. After observing reward $$\(r\)$$, the online parameters are updated:
 
 $$
 A \leftarrow A+x_ax_a^T,\qquad b \leftarrow b+r x_a,\qquad \theta=A^{-1}b
