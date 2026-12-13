@@ -85,15 +85,15 @@ The report describes compressing movie representations to 64 dimensions using Tr
 
 For a candidate movie with feature vector \(x_a\), the agent combines an estimated reward with an uncertainty bonus:
 
-\[
+$$
 \text{score}(a)=\theta^T x_a+\alpha\sqrt{x_a^T A^{-1}x_a}
-\]
+$$
 
 The report uses \(\alpha=1.0\). After observing reward \(r\), the online parameters are updated:
 
-\[
+$$
 A \leftarrow A+x_ax_a^T,\qquad b \leftarrow b+r x_a,\qquad \theta=A^{-1}b
-\]
+$$
 
 The online agent ranks the 400 candidates and returns the top five.
 
@@ -101,15 +101,15 @@ The online agent ranks the 400 candidates and returns the top five.
 
 To avoid allowing an immature online model to dominate at the beginning of a session, the system blends the offline score and online UCB score:
 
-\[
+$$
 \text{final score}=(1-\beta)\,\text{offline score}+\beta\,\text{online UCB score}
-\]
+$$
 
 The report defines:
 
-\[
+$$
 \beta=\min(0.95,\;0.2+0.15\times\text{number of session events})
-\]
+$$
 
 Thus, the online component gradually receives more influence as session interactions accumulate.
 
@@ -131,4 +131,3 @@ Potential next steps include persistent session infrastructure, cross-session le
 - **Dataset used for algorithm experiments:** MovieLens
 - **Team project:** Khiri Billel, Aissat Imane, Ameziane Yani, Mazrou Rayane, and Bouazzouni Mohamed Amine
 
-The report does not specify a complete software dependency list or reproducible installation procedure. Add those from the actual source repository rather than assuming package versions.
